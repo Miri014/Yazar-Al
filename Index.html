@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yazar AI</title>
+<style>
+body {
+  background: #101218;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 32px 16px;
+}
+h1 {color: #79baff;}
+textarea, button {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  padding: 16px;
+  margin: 8px 0;
+  border-radius: 12px;
+  font-size: 16px;
+}
+button {
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+</style>
+</head>
+<body>
+
+<h1>YAZAR AI</h1>
+<p>Şəxsi səsli köməkçin</p>
+
+<textarea id="command"
+placeholder="Əmrini yaz..."
+rows="4"></textarea>
+
+<br>
+<button onclick="listen()">🎙 Danış</button>
+<br>
+<button onclick="send()">Əmri təsdiqlə</button>
+
+<p id="result" role="status"></p>
+
+<script>
+const command = document.getElementById("command");
+const result = document.getElementById("result");
+
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    result.textContent = "Brauzer səs tanımanı dəstəkləmir.";
+    return;
+  }
+
+  const recognition = new Speech();
+  recognition.lang = "az-AZ";
+
+  recognition.onresult = function(e) {
+    command.value = e.results[0][0].transcript;
+  };
+
+  recognition.onerror = function() {
+    result.textContent = "Səs tanınmadı. Yenidən yoxla.";
+  };
+
+  recognition.start();
+}
+
+function send() {
+  result.textContent = command.value.trim()
+    ? "Əmr qəbul edildi: " + command.value
+    : "Əvvəlcə əmrini daxil et.";
+}
+</script>
+
+</body>
+</html>
